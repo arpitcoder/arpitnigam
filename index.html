@@ -1,1186 +1,568 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arpit Nigam - DevSecOps Lead</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #16213e 100%);
-            color: #ffffff;
-            overflow-x: hidden;
-        }
-
-        .navbar {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(15, 15, 15, 0.95);
-            backdrop-filter: blur(20px);
-            z-index: 1000;
-            padding: 1rem 2rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .nav-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: #ffffff;
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .nav-links a:hover {
-            color: #4ecdc4;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -5px;
-            left: 0;
-            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255, 107, 107, 0.1) 0%, transparent 70%);
-            animation: pulse 4s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 0.5; }
-            50% { transform: scale(1.1); opacity: 0.8; }
-        }
-
-        .hero-content {
-            z-index: 2;
-            max-width: 800px;
-            padding: 0 2rem;
-        }
-
-        .hero h1 {
-            font-size: clamp(3rem, 8vw, 6rem);
-            font-weight: 800;
-            margin-bottom: 1rem;
-            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: gradient 3s ease-in-out infinite;
-        }
-
-        @keyframes gradient {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
-
-        .hero .subtitle {
-            font-size: 1.5rem;
-            margin-bottom: 2rem;
-            color: #b3b3b3;
-            font-weight: 300;
-        }
-
-        .hero .description {
-            font-size: 1.1rem;
-            line-height: 1.6;
-            margin-bottom: 3rem;
-            color: #d3d3d3;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 1rem 2rem;
-            border: none;
-            border-radius: 50px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .btn-primary {
-            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
-            color: white;
-            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.4);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: white;
-            border: 2px solid #4ecdc4;
-        }
-
-        .btn-secondary:hover {
-            background: #4ecdc4;
-            color: #0f0f0f;
-            transform: translateY(-3px);
-        }
-
-        .section {
-            padding: 6rem 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section h2 {
-            font-size: 3rem;
-            font-weight: 700;
-            margin-bottom: 3rem;
-            text-align: center;
-            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .experience-grid {
-            display: grid;
-            gap: 2rem;
-            margin-bottom: 4rem;
-        }
-
-        .experience-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(20px);
-            border-radius: 20px;
-            padding: 2.5rem;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .experience-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
-        }
-
-        .experience-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            border-color: rgba(78, 205, 196, 0.3);
-        }
-
-        .experience-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 1.5rem;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .experience-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #4ecdc4;
-        }
-
-        .experience-company {
-            font-size: 1.2rem;
-            color: #ff6b6b;
-            font-weight: 600;
-        }
-
-        .experience-period {
-            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
-
-        .experience-highlights {
-            list-style: none;
-            padding: 0;
-        }
-
-        .experience-highlights li {
-            margin-bottom: 1rem;
-            padding-left: 1.5rem;
-            position: relative;
-            line-height: 1.6;
-        }
-
-        .experience-highlights li::before {
-            content: '▶';
-            position: absolute;
-            left: 0;
-            color: #4ecdc4;
-            font-weight: bold;
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .skill-category {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(20px);
-            border-radius: 20px;
-            padding: 2rem;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            text-align: center;
-        }
-
-        .skill-category h3 {
-            color: #ff6b6b;
-            font-size: 1.3rem;
-            margin-bottom: 1.5rem;
-            font-weight: 600;
-        }
-
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            justify-content: center;
-        }
-
-        .skill-tag {
-            background: linear-gradient(45deg, rgba(255, 107, 107, 0.2), rgba(78, 205, 196, 0.2));
-            border: 1px solid rgba(78, 205, 196, 0.3);
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-        .skill-tag:hover {
-            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
-            transform: scale(1.05);
-        }
-
-        .project-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(20px);
-            border-radius: 20px;
-            padding: 2.5rem;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .project-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
-        }
-
-        .project-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            border-color: rgba(78, 205, 196, 0.3);
-        }
-
-        .project-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 1.5rem;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .project-title {
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: #4ecdc4;
-            margin-bottom: 0.5rem;
-        }
-
-        .project-category {
-            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
-            padding: 0.3rem 0.8rem;
-            border-radius: 15px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .project-description {
-            color: #d3d3d3;
-            line-height: 1.6;
-            margin-bottom: 1.5rem;
-            flex-grow: 1;
-        }
-
-        .project-tech-stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .tech-tag {
-            background: rgba(78, 205, 196, 0.2);
-            border: 1px solid rgba(78, 205, 196, 0.3);
-            padding: 0.3rem 0.8rem;
-            border-radius: 15px;
-            font-size: 0.8rem;
-            font-weight: 500;
-        }
-
-        .project-metrics {
-            background: rgba(255, 107, 107, 0.1);
-            padding: 1rem;
-            border-radius: 10px;
-            margin-bottom: 1.5rem;
-        }
-
-        .project-metrics h4 {
-            color: #ff6b6b;
-            font-size: 1rem;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
-
-        .metrics-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-            gap: 1rem;
-        }
-
-        .metric-item {
-            text-align: center;
-        }
-
-        .metric-value {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #4ecdc4;
-            display: block;
-        }
-
-        .metric-label {
-            font-size: 0.8rem;
-            color: #b3b3b3;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .project-challenges {
-            background: rgba(69, 183, 209, 0.1);
-            padding: 1rem;
-            border-radius: 10px;
-            margin-bottom: 1.5rem;
-        }
-
-        .project-challenges h4 {
-            color: #45b7d1;
-            font-size: 1rem;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
-
-        .challenge-list {
-            list-style: none;
-            padding: 0;
-        }
-
-        .challenge-list li {
-            margin-bottom: 0.5rem;
-            padding-left: 1rem;
-            position: relative;
-            font-size: 0.9rem;
-            line-height: 1.4;
-        }
-
-        .challenge-list li::before {
-            content: '⚡';
-            position: absolute;
-            left: 0;
-            color: #45b7d1;
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .project-timeline {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: #b3b3b3;
-            font-size: 0.9rem;
-            margin-top: auto;
-        }
-
-        .timeline-icon {
-            width: 16px;
-            height: 16px;
-            fill: #4ecdc4;
-        }
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(20px);
-            border-radius: 30px;
-            padding: 3rem;
-            text-align: center;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .contact-info {
-            display: flex;
-            justify-content: center;
-            gap: 3rem;
-            flex-wrap: wrap;
-            margin-top: 2rem;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            color: #d3d3d3;
-            font-size: 1.1rem;
-        }
-
-        .contact-icon {
-            width: 24px;
-            height: 24px;
-            fill: #4ecdc4;
-        }
-
-        .floating-shapes {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: -1;
-        }
-
-        .shape {
-            position: absolute;
-            opacity: 0.1;
-            animation: float 20s infinite linear;
-        }
-
-        .shape1 {
-            top: 20%;
-            left: 10%;
-            width: 100px;
-            height: 100px;
-            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
-            border-radius: 50%;
-            animation-delay: -5s;
-        }
-
-        .shape2 {
-            top: 60%;
-            right: 10%;
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(45deg, #4ecdc4, #45b7d1);
-            border-radius: 30%;
-            animation-delay: -10s;
-        }
-
-        .shape3 {
-            bottom: 20%;
-            left: 20%;
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(45deg, #45b7d1, #ff6b6b);
-            border-radius: 20%;
-            animation-delay: -15s;
-        }
-
-        @keyframes float {
-            0% { transform: translateY(0px) rotate(0deg); }
-            25% { transform: translateY(-20px) rotate(90deg); }
-            50% { transform: translateY(0px) rotate(180deg); }
-            75% { transform: translateY(20px) rotate(270deg); }
-            100% { transform: translateY(0px) rotate(360deg); }
-        }
-
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            
-            .hero h1 {
-                font-size: 3rem;
-            }
-            
-            .section {
-                padding: 4rem 1rem;
-            }
-            
-            .experience-header {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            
-            .projects-grid {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
-            }
-            
-            .project-card {
-                padding: 2rem;
-            }
-            
-            .metrics-grid {
-                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-            }
-            
-            .contact-info {
-                flex-direction: column;
-                gap: 1.5rem;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arpit Nigam — Founder &amp; CTO, MavOps</title>
+<meta name="description" content="Arpit Nigam, founder and CTO of MavOps, an agentic AI governance platform. DevSecOps and SRE lead who cut cloud bills from $140k to $40k a month, led ISO 27001 and SOC 2 programs, and runs Kubernetes in production.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#101214">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ground: #101214;
+    --raise: #16191c;
+    --line: #262a2f;
+    --ink: #e9ecef;
+    --dim: #8b929a;
+    --add: #3ddc97;
+    --del: #ff5c5c;
+    --chg: #f2c14e;
+    --pad: clamp(1.25rem, 4vw, 3.5rem);
+    --max: 1240px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    font-family: "Archivo", system-ui, sans-serif;
+    font-variation-settings: "wdth" 100;
+    background: var(--ground);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* faint engineering grid behind everything */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    opacity: .28;
+    mask-image: radial-gradient(ellipse 90% 70% at 70% 10%, #000 20%, transparent 75%);
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--chg); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+
+  /* nav */
+  .nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--ground) 82%, transparent);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .mark { font-weight: 800; font-variation-settings: "wdth" 125; text-decoration: none; letter-spacing: -.01em; }
+  .nav ul { display: flex; gap: clamp(1rem, 3vw, 2.25rem); list-style: none; }
+  .nav ul a { text-decoration: none; color: var(--dim); font-size: .95rem; transition: color .2s; }
+  .nav ul a:hover { color: var(--ink); }
+
+  /* hero */
+  .hero { padding-block: clamp(4rem, 12vh, 8rem) clamp(4rem, 10vh, 7rem); }
+  .hero h1 {
+    font-weight: 900;
+    font-variation-settings: "wdth" 125;
+    font-size: clamp(3rem, 22vw, 10.5rem);
+    line-height: .86;
+    letter-spacing: -.035em;
+  }
+  .hero h1 span { display: block; }
+  .hero h1 span + span { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+  .hero-grid {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2rem, 5vw, 4.5rem); margin-top: clamp(2.5rem, 6vh, 4rem); align-items: start;
+  }
+  .role { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 600; font-variation-settings: "wdth" 85; line-height: 1.25; }
+  .lede { color: var(--dim); margin-top: 1rem; max-width: 42ch; font-size: 1.05rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .85rem 1.4rem; font: inherit; font-weight: 600; font-size: .98rem;
+    text-decoration: none; border: 1px solid var(--ink); cursor: pointer;
+    transition: background .2s, color .2s;
+  }
+  .btn-solid { background: var(--ink); color: var(--ground); }
+  .btn-solid:hover { background: transparent; color: var(--ink); }
+  .btn-line { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn-line:hover { border-color: var(--ink); }
+
+  /* terraform plan block */
+  .term {
+    background: #0b0d0f; border: 1px solid var(--line);
+    font-family: "JetBrains Mono", ui-monospace, monospace; font-size: clamp(.74rem, 1.05vw, .86rem);
+    line-height: 1.75; box-shadow: 0 30px 80px -40px #000;
+  }
+  .term-bar { display: flex; gap: 6px; padding: .7rem .9rem; border-bottom: 1px solid var(--line); align-items: center; }
+  .term-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+  .term-bar b { margin-left: .6rem; font-weight: 400; color: var(--dim); }
+  .term pre { padding: 1rem 1.1rem 1.2rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .c-add { color: var(--add); } .c-del { color: var(--del); } .c-chg { color: var(--chg); } .c-dim { color: var(--dim); }
+  .term s { text-decoration-thickness: 1.5px; }
+  .js .term .l { opacity: 0; }
+  .js .term .l.on { opacity: 1; }
+  .cursor { display: inline-block; width: .6em; height: 1.1em; vertical-align: -.2em; background: var(--ink); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+
+  /* sections */
+  section.block { padding-block: clamp(4rem, 10vh, 7rem); border-top: 1px solid var(--line); }
+  .head { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 2rem; margin-bottom: clamp(2rem, 5vh, 3.5rem); align-items: end; }
+  .head h2 {
+    font-weight: 800; font-variation-settings: "wdth" 115;
+    font-size: clamp(2rem, 4.6vw, 3.6rem); line-height: .95; letter-spacing: -.025em;
+  }
+  .head p { color: var(--dim); max-width: 52ch; }
+
+  /* experience timeline */
+  .job { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 2rem; padding: 2rem 0; border-top: 1px solid var(--line); }
+  .job:first-of-type { border-top: 0; padding-top: 0; }
+  .when { font-variation-settings: "wdth" 70; font-weight: 600; font-size: 1.05rem; color: var(--dim); font-variant-numeric: tabular-nums; }
+  .job h3 { font-size: clamp(1.3rem, 2.4vw, 1.75rem); font-weight: 700; font-variation-settings: "wdth" 105; letter-spacing: -.01em; line-height: 1.15; }
+  .co { color: var(--dim); margin-top: .2rem; }
+  .delta {
+    display: inline-flex; align-items: baseline; gap: .6rem; margin-top: 1rem;
+    font-weight: 800; font-variation-settings: "wdth" 110; font-size: clamp(1.4rem, 3vw, 2.1rem); letter-spacing: -.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .delta s { color: var(--del); text-decoration-thickness: 3px; }
+  .delta .to { color: var(--add); }
+  .delta small { font-size: .9rem; font-weight: 500; color: var(--dim); font-variation-settings: "wdth" 90; letter-spacing: 0; }
+  .lead-in { margin-top: 1rem; font-weight: 600; font-variation-settings: "wdth" 90; font-size: 1.1rem; max-width: 60ch; }
+  .co a { color: var(--ink); text-decoration-color: var(--add); text-underline-offset: 3px; }
+  .job ul { list-style: none; margin-top: 1rem; display: grid; gap: .5rem; max-width: 68ch; }
+  .job li { padding-left: 1.2rem; position: relative; color: #c9ced3; }
+  .job li::before { content: ""; position: absolute; left: 0; top: .72em; width: .55rem; height: 1px; background: var(--dim); }
+
+  /* projects index */
+  .proj { border-top: 1px solid var(--line); }
+  .proj:last-child { border-bottom: 1px solid var(--line); }
+  .proj summary {
+    list-style: none; cursor: pointer;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 1.5rem; align-items: baseline;
+    padding: 1.5rem 0; transition: padding .25s;
+  }
+  .proj summary::-webkit-details-marker { display: none; }
+  .proj summary h3 {
+    font-size: clamp(1.15rem, 2.4vw, 1.75rem); font-weight: 700; font-variation-settings: "wdth" 100;
+    letter-spacing: -.01em; line-height: 1.2; transition: font-variation-settings .35s;
+  }
+  .proj summary:hover h3 { font-variation-settings: "wdth" 118; }
+  .tag { color: var(--dim); font-size: .9rem; font-variation-settings: "wdth" 80; white-space: nowrap; }
+  .big { font-weight: 800; font-variation-settings: "wdth" 110; font-size: clamp(1.15rem, 2.2vw, 1.6rem); color: var(--add); font-variant-numeric: tabular-nums; min-width: 5.5ch; text-align: right; }
+  .plus { width: 14px; height: 14px; position: relative; flex: none; }
+  .proj summary .big::after {
+    content: "+"; display: inline-block; margin-left: 1rem; color: var(--dim); font-weight: 400;
+    transition: transform .3s;
+  }
+  .proj[open] summary .big::after { transform: rotate(45deg); }
+  .proj-body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 4vw, 3.5rem); padding: 0 0 2.25rem; }
+  .proj[open] .proj-body { animation: open .35s ease-out; }
+  @keyframes open { from { opacity: 0; transform: translateY(-6px); } }
+  @media (prefers-reduced-motion: reduce) { .proj[open] .proj-body { animation: none; } .proj summary h3 { transition: none; } }
+  .proj-body p { color: #c9ced3; max-width: 62ch; }
+  .proj-body ul { list-style: none; margin-top: 1.1rem; display: grid; gap: .4rem; }
+  .proj-body li { padding-left: 1.2rem; position: relative; color: var(--dim); }
+  .proj-body li::before { content: ""; position: absolute; left: 0; top: .72em; width: .55rem; height: 1px; background: var(--dim); }
+  .nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); }
+  .nums div { padding: 1rem; border-left: 1px solid var(--line); }
+  .nums div:first-child { border-left: 0; }
+  .nums strong { display: block; font-size: clamp(1.3rem, 2.4vw, 1.8rem); font-weight: 800; font-variation-settings: "wdth" 110; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .nums span { font-size: .82rem; color: var(--dim); line-height: 1.3; display: block; margin-top: .25rem; }
+  .stack { margin-top: 1rem; color: var(--dim); font-size: .92rem; }
+  .stack b { color: var(--ink); font-weight: 600; }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+  .skills div { padding: 1.5rem 1.5rem 1.5rem 0; }
+  .skills div + div { padding-left: 1.5rem; border-left: 1px solid var(--line); }
+  .skills h3 { font-size: 1rem; font-weight: 700; font-variation-settings: "wdth" 110; margin-bottom: .9rem; }
+  .skills ul { list-style: none; display: grid; gap: .3rem; color: var(--dim); }
+
+  /* contact */
+  .contact h2 {
+    font-weight: 900; font-variation-settings: "wdth" 125;
+    font-size: clamp(2.4rem, 8vw, 7rem); line-height: .9; letter-spacing: -.035em;
+  }
+  .contact p { color: var(--dim); max-width: 50ch; margin-top: 1.25rem; font-size: 1.05rem; }
+  .mail {
+    display: inline-block; margin-top: 2.25rem; text-decoration: none;
+    font-weight: 700; font-variation-settings: "wdth" 100; font-size: clamp(1.2rem, 3.4vw, 2.4rem); letter-spacing: -.015em;
+    border-bottom: 2px solid var(--add); padding-bottom: .15rem; word-break: break-all;
+  }
+  .mail:hover { color: var(--add); }
+  .contact-row { display: flex; flex-wrap: wrap; gap: .75rem 2.5rem; margin-top: 2rem; color: var(--dim); align-items: center; }
+  .contact-row a { text-decoration: none; }
+  .contact-row a:hover { color: var(--ink); }
+  #copy { font-size: .9rem; padding: .55rem 1rem; }
+  footer { border-top: 1px solid var(--line); padding: 1.75rem 0 2.5rem; color: var(--dim); font-size: .88rem; }
+
+  @media (max-width: 900px) {
+    .hero-grid, .head, .job, .proj-body { grid-template-columns: minmax(0, 1fr); }
+    .head { gap: .9rem; }
+    .job { gap: .4rem; }
+    .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .skills div:nth-child(3) { padding-left: 0; border-left: 0; }
+    .skills div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 620px) {
+    .nav ul { display: none; }
+    .proj summary { grid-template-columns: minmax(0, 1fr) auto; }
+    .proj summary .tag { display: none; }
+    .nums strong { font-size: 1.2rem; }
+    .nums div { padding: .75rem; }
+  }
+</style>
 </head>
 <body>
-    <div class="floating-shapes">
-        <div class="shape shape1"></div>
-        <div class="shape shape2"></div>
-        <div class="shape shape3"></div>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top">AN</a>
+    <ul>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero wrap">
+    <h1 aria-label="Arpit Nigam"><span>Arpit</span><span>Nigam</span></h1>
+
+    <div class="hero-grid">
+      <div>
+        <p class="role">Founder and CTO of MavOps.<br>DevSecOps and SRE lead who makes cloud bills smaller and audits boring.</p>
+        <p class="lede">Building an agentic AI product end to end, on top of eight years running production on AWS, Azure and GCP: Kubernetes, Terraform, compliance programs and the pipelines that ship through them.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="#contact">Get in touch</a>
+          <a class="btn btn-line" href="#projects">See the work</a>
+        </div>
+      </div>
+
+      <div class="term" role="img" aria-label="A terraform plan of Arpit's career: MavOps added with Arpit as founder and CTO, Aster DM Healthcare cloud bill from $140k to $40k a month, Leena AI cloud bill from $70k to $40k a month, ISO 27001 and SOC 2 added.">
+        <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><b>~/career $ terraform plan</b></div>
+<pre aria-hidden="true"><span class="l c-dim">Terraform will perform the following actions:</span>
+<span class="l"> </span>
+<span class="l c-add">  + company.mavops</span>
+<span class="l">      role    = <span class="c-add">"founder, cto"</span></span>
+<span class="l">      product = <span class="c-add">"governance for AI agents"</span></span>
+<span class="l c-chg">  ~ aws_bill.aster_dm_healthcare</span>
+<span class="l">      monthly = <span class="c-del"><s>"$140k"</s></span> -&gt; <span class="c-add">"$40k"</span></span>
+<span class="l c-chg">  ~ cloud_bill.leena_ai</span>
+<span class="l">      monthly = <span class="c-del"><s>"$70k"</s></span> -&gt; <span class="c-add">"$40k"</span></span>
+<span class="l c-add">  + certification.iso_27001</span>
+<span class="l c-add">  + certification.soc2</span>
+<span class="l c-del">  - release.downtime</span>
+<span class="l"> </span>
+<span class="l"><b>Plan:</b> <span class="c-add">3 to add</span>, <span class="c-chg">2 to change</span>, <span class="c-del">$130k/mo to destroy</span>.</span>
+<span class="l"><span class="cursor"></span></span></pre>
+      </div>
     </div>
+  </header>
 
-    <nav class="navbar">
-        <div class="nav-content">
-            <div class="logo">Arpit Nigam</div>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+  <section class="block" id="experience" aria-labelledby="exp-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="exp-h">Experience</h2>
+        <p>From keeping Kafka clusters alive, to leading security and cost programs, to building my own agentic AI company.</p>
+      </div>
+
+      <article class="job">
+        <div class="when">2026 – now</div>
+        <div>
+          <h3>Founder &amp; CTO</h3>
+          <p class="co"><a href="https://mavops.xyz/">MavOps</a>: governance for AI agents in production</p>
+          <p class="lead-in">Owning an agentic AI product end to end, from architecture and code to deployment and the console customers use.</p>
+          <ul>
+            <li>Built the platform: Go control plane, Kubernetes operator with custom resources, and a React console</li>
+            <li>Designed an egress gateway that sees every tool call an agent makes and can watch, audit or block it, with no change to the agent's code</li>
+            <li>Built MavOps Connect, which signs agents into 70+ SaaS apps and MCP servers so they never hold raw credentials</li>
+            <li>Shipped boundaries that MavOps proposes from an agent's observed behaviour and a person approves, versioned with rollback</li>
+            <li>Uses an LLM judge to review risky agent actions, with PII and secrets stripped before anything leaves</li>
+          </ul>
         </div>
-    </nav>
+      </article>
 
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h1>DevSecOps Lead</h1>
-            <p class="subtitle">Cloud Architect • Security Engineer • Innovation Driver</p>
-            <p class="description">
-                Enthusiastic technical professional with expertise in the software development lifecycle (SDLC), 
-                specializing in problem-solving and optimizing DevOps processes. Committed to fostering 
-                collaboration and continuous improvement, driving innovation and streamlining workflows.
-            </p>
-            <div class="cta-buttons">
-                <a href="#projects" class="btn btn-primary">View Projects</a>
-                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
-            </div>
+      <article class="job">
+        <div class="when">Jul 2024 – now</div>
+        <div>
+          <h3>DevSecOps / SRE Lead</h3>
+          <p class="co">Contract projects for Leena AI and Bayone Solutions</p>
+          <p class="delta"><s>$70k</s><span class="to">$40k</span><small>monthly cloud spend</small></p>
+          <ul>
+            <li>Built security into the DevOps lifecycle instead of bolting it on</li>
+            <li>Led compliance engineering to ISO 27001 and SOC 2 certification</li>
+            <li>Deployed a SIEM inside the Kubernetes clusters as part of SOC 2</li>
+            <li>Shipped MLOps pipelines that take models into production</li>
+          </ul>
         </div>
-    </section>
+      </article>
 
-    <section id="experience" class="section">
-        <h2>Professional Experience</h2>
-        <div class="experience-grid">
-            <div class="experience-card">
-                <div class="experience-header">
-                    <div>
-                        <div class="experience-title">DevSecOps/SRE Lead</div>
-                        <div class="experience-company">Contractual Projects | Leena AI | Bayone Solutions</div>
-                    </div>
-                    <div class="experience-period">2024 July - Present</div>
-                </div>
-                <ul class="experience-highlights">
-                    <li>Integrated security within the DevOps lifecycle for continuous improvement</li>
-                    <li>Led compliance engineering efforts, achieving ISO 27001 and SOC 2 certifications</li>
-                    <li>Automated processes improving efficiency, reducing cloud costs from $70k to $40k</li>
-                    <li>Implemented MLOps pipelines for seamless ML model integration into production</li>
-                    <li>Deployed SIEM within Kubernetes clusters contributing to SOC 2 certification</li>
-                </ul>
-            </div>
-
-            <div class="experience-card">
-                <div class="experience-header">
-                    <div>
-                        <div class="experience-title">DevSecOps Lead</div>
-                        <div class="experience-company">Aster DM Healthcare</div>
-                    </div>
-                    <div class="experience-period">2023 July - 2024 July</div>
-                </div>
-                <ul class="experience-highlights">
-                    <li>Reduced cloud costs from $140k to $40k through strategic resource optimization</li>
-                    <li>Spearheaded cross-vertical collaboration enabling faster release cycles with zero downtime</li>
-                    <li>Designed microservices architecture improving operational efficiency and scalability</li>
-                    <li>Utilized Infrastructure as Code (IaC) via Terraform for Kubernetes cluster provisioning</li>
-                    <li>Executed seamless NoSQL and Cloud SQL database migrations across cloud providers</li>
-                </ul>
-            </div>
-
-            <div class="experience-card">
-                <div class="experience-header">
-                    <div>
-                        <div class="experience-title">Solutions Architect</div>
-                        <div class="experience-company">Nagarro</div>
-                    </div>
-                    <div class="experience-period">2022 - 2023</div>
-                </div>
-                <ul class="experience-highlights">
-                    <li>Migrated monolith backend to microservices architecture on AWS Cloud for Ericsson India</li>
-                    <li>Built AWS infrastructure from scratch including EKS cluster and MySQL managed database</li>
-                    <li>Migrated on-premise application to AWS for Mercedes Benz USA</li>
-                    <li>Implemented comprehensive observability with Prometheus, Grafana, and Jaeger</li>
-                    <li>Deployed microservices with Helm charts including k8s ingress and RabbitMQ</li>
-                </ul>
-            </div>
-
-            <div class="experience-card">
-                <div class="experience-header">
-                    <div>
-                        <div class="experience-title">DevOps/SRE</div>
-                        <div class="experience-company">LTI</div>
-                    </div>
-                    <div class="experience-period">2018 - 2022</div>
-                </div>
-                <ul class="experience-highlights">
-                    <li>Ensured high availability, reliability, and zero downtime of applications</li>
-                    <li>Designed scalable and elastic infrastructure with VPC, subnet, and NAT networking</li>
-                    <li>Automated backend application deployment through Dockerized CI/CD pipelines</li>
-                    <li>Managed large-scale, multi-node Kafka cluster environments</li>
-                    <li>Implemented EFK stack for data visualization, log analysis, and alerting</li>
-                </ul>
-            </div>
+      <article class="job">
+        <div class="when">Jul 2023 – Jul 2024</div>
+        <div>
+          <h3>DevSecOps Lead</h3>
+          <p class="co">Aster DM Healthcare</p>
+          <p class="delta"><s>$140k</s><span class="to">$40k</span><small>monthly cloud spend</small></p>
+          <ul>
+            <li>Got teams across verticals releasing faster with zero downtime</li>
+            <li>Designed a microservices architecture that scaled with the business</li>
+            <li>Provisioned Kubernetes clusters with Terraform</li>
+            <li>Migrated NoSQL and Cloud SQL databases between cloud providers</li>
+          </ul>
         </div>
-    </section>
+      </article>
 
-    <section id="projects" class="section">
-        <h2>Complex Technical Projects</h2>
-        <div class="projects-grid">
-            <div class="project-card">
-                <div class="project-header">
-                    <div>
-                        <div class="project-title">Enterprise API Performance Optimization</div>
-                    </div>
-                    <div class="project-category">Performance</div>
-                </div>
-                <div class="project-description">
-                    Led comprehensive performance tuning initiative for mission-critical APIs serving 10M+ daily requests. 
-                    Implemented advanced caching strategies, database query optimization, and microservices architecture 
-                    redesign to achieve exceptional performance gains.
-                </div>
-                <div class="project-tech-stack">
-                    <span class="tech-tag">Redis</span>
-                    <span class="tech-tag">Elasticsearch</span>
-                    <span class="tech-tag">New Relic</span>
-                    <span class="tech-tag">Kubernetes</span>
-                    <span class="tech-tag">Python</span>
-                    <span class="tech-tag">PostgreSQL</span>
-                </div>
-                <div class="project-metrics">
-                    <h4>Performance Improvements</h4>
-                    <div class="metrics-grid">
-                        <div class="metric-item">
-                            <span class="metric-value">85%</span>
-                            <span class="metric-label">Latency Reduction</span>
-                        </div>
-                        <div class="metric-item">
-                            <span class="metric-value">300%</span>
-                            <span class="metric-label">Throughput Increase</span>
-                        </div>
-                        <div class="metric-item">
-                            <span class="metric-value">99.9%</span>
-                            <span class="metric-label">Uptime Achieved</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-challenges">
-                    <h4>Key Challenges Solved</h4>
-                    <ul class="challenge-list">
-                        <li>Database N+1 query optimization reducing DB load by 70%</li>
-                        <li>Implemented distributed caching with Redis Cluster</li>
-                        <li>Custom load balancing algorithm for uneven traffic patterns</li>
-                        <li>Real-time monitoring with custom Prometheus metrics</li>
-                    </ul>
-                </div>
-                <div class="project-timeline">
-                    <svg class="timeline-icon" viewBox="0 0 24 24">
-                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                    </svg>
-                    <span>6 Months Duration • Production Ready</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-header">
-                    <div>
-                        <div class="project-title">Multi-Cloud Compliance & Security Framework</div>
-                    </div>
-                    <div class="project-category">Security</div>
-                </div>
-                <div class="project-description">
-                    Architected and implemented comprehensive security and compliance framework across AWS, Azure, and GCP. 
-                    Achieved ISO 27001 and SOC 2 Type II certifications while maintaining operational efficiency and 
-                    establishing zero-trust security model.
-                </div>
-                <div class="project-tech-stack">
-                    <span class="tech-tag">Terraform</span>
-                    <span class="tech-tag">Vault</span>
-                    <span class="tech-tag">SIEM</span>
-                    <span class="tech-tag">OPA</span>
-                    <span class="tech-tag">Falco</span>
-                    <span class="tech-tag">AWS Config</span>
-                </div>
-                <div class="project-metrics">
-                    <h4>Compliance Achievements</h4>
-                    <div class="metrics-grid">
-                        <div class="metric-item">
-                            <span class="metric-value">2</span>
-                            <span class="metric-label">Certifications</span>
-                        </div>
-                        <div class="metric-item">
-                            <span class="metric-value">100%</span>
-                            <span class="metric-label">Audit Pass Rate</span>
-                        </div>
-                        <div class="metric-item">
-                            <span class="metric-value">0</span>
-                            <span class="metric-label">Security Incidents</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-challenges">
-                    <h4>Implementation Highlights</h4>
-                    <ul class="challenge-list">
-                        <li>Automated compliance checks with custom policy engines</li>
-                        <li>Cross-cloud identity federation and RBAC implementation</li>
-                        <li>Real-time threat detection with ML-powered SIEM</li>
-                        <li>Encrypted data pipelines with end-to-end key management</li>
-                    </ul>
-                </div>
-                <div class="project-timeline">
-                    <svg class="timeline-icon" viewBox="0 0 24 24">
-                        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
-                    </svg>
-                    <span>8 Months Duration • Enterprise Scale</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-header">
-                    <div>
-                        <div class="project-title">Mobile App CI/CD Pipeline with Security Gates</div>
-                    </div>
-                    <div class="project-category">Mobile DevOps</div>
-                </div>
-                <div class="project-description">
-                    Designed and implemented advanced CI/CD pipeline for iOS and Android applications with integrated 
-                    security scanning, automated testing, and progressive deployment strategies. Reduced release cycle 
-                    from weeks to hours while maintaining high quality standards.
-                </div>
-                <div class="project-tech-stack">
-                    <span class="tech-tag">Fastlane</span>
-                    <span class="tech-tag">Jenkins</span>
-                    <span class="tech-tag">Bitrise</span>
-                    <span class="tech-tag">SonarQube</span>
-                    <span class="tech-tag">TestFlight</span>
-                    <span class="tech-tag">Firebase</span>
-                </div>
-                <div class="project-metrics">
-                    <h4>Deployment Efficiency</h4>
-                    <div class="metrics-grid">
-                        <div class="metric-item">
-                            <span class="metric-value">92%</span>
-                            <span class="metric-label">Time Reduction</span>
-                        </div>
-                        <div class="metric-item">
-                            <span class="metric-value">45</span>
-                            <span class="metric-label">Daily Builds</span>
-                        </div>
-                        <div class="metric-item">
-                            <span class="metric-value">99.2%</span>
-                            <span class="metric-label">Success Rate</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-challenges">
-                    <h4>Advanced Features</h4>
-                    <ul class="challenge-list">
-                        <li>Automated security vulnerability scanning in mobile dependencies</li>
-                        <li>Progressive rollout with automatic rollback triggers</li>
-                        <li>Cross-platform testing on 50+ device configurations</li>
-                        <li>Code signing automation with certificate management</li>
-                    </ul>
-                </div>
-                <div class="project-timeline">
-                    <svg class="timeline-icon" viewBox="0 0 24 24">
-                        <path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/>
-                    </svg>
-                    <span>4 Months Duration • Multi-Platform</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-header">
-                    <div>
-                        <div class="project-title">Active-Active Disaster Recovery Architecture</div>
-                    </div>
-                    <div class="project-category">Infrastructure</div>
-                </div>
-                <div class="project-description">
-                    Architected and deployed enterprise-grade active-active disaster recovery solution across multiple 
-                    geographic regions. Implemented real-time data synchronization, automated failover mechanisms, 
-                    and comprehensive monitoring to ensure business continuity.
-                </div>
-                <div class="project-tech-stack">
-                    <span class="tech-tag">AWS Route 53</span>
-                    <span class="tech-tag">RDS Multi-AZ</span>
-                    <span class="tech-tag">CloudFormation</span>
-                    <span class="tech-tag">Lambda</span>
-                    <span class="tech-tag">ElastiCache</span>
-                    <span class="tech-tag">S3 Cross-Region</span>
-                </div>
-                <div class="project-metrics">
-                    <h4>Reliability Metrics</h4>
-                    <div class="metrics-grid">
-                        <div class="metric-item">
-                            <span class="metric-value">15s</span>
-                            <span class="metric-label">RTO Target</span>
-                        </div>
-                        <div class="metric-item">
-                            <span class="metric-value">1min</span>
-                            <span class="metric-label">RPO Target</span>
-                        </div>
-                        <div class="metric-item">
-                            <span class="metric-value">99.99%</span>
-                            <span class="metric-label">Availability SLA</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-challenges">
-                    <h4>Technical Implementation</h4>
-                    <ul class="challenge-list">
-                        <li>Global load balancing with health-based routing</li>
-                        <li>Real-time database replication across 3 regions</li>
-                        <li>Automated infrastructure provisioning and scaling</li>
-                        <li>Comprehensive disaster recovery testing automation</li>
-                    </ul>
-                </div>
-                <div class="project-timeline">
-                    <svg class="timeline-icon" viewBox="0 0 24 24">
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                    </svg>
-                    <span>10 Months Duration • Global Scale</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-header">
-                    <div>
-                        <div class="project-title">Active-Passive DR with Automated Failover</div>
-                    </div>
-                    <div class="project-category">Infrastructure</div>
-                </div>
-                <div class="project-description">
-                    Implemented cost-effective active-passive disaster recovery solution with intelligent monitoring 
-                    and automated failover capabilities. Designed warm standby infrastructure that activates within 
-                    minutes of primary site failure while optimizing operational costs.
-                </div>
-                <div class="project-tech-stack">
-                    <span class="tech-tag">Terraform</span>
-                    <span class="tech-tag">Ansible</span>
-                    <span class="tech-tag">AWS Lambda</span>
-                    <span class="tech-tag">CloudWatch</span>
-                    <span class="tech-tag">RDS Snapshots</span>
-                    <span class="tech-tag">EBS Volumes</span>
-                </div>
-                <div class="project-metrics">
-                    <h4>Cost & Performance</h4>
-                    <div class="metrics-grid">
-                        <div class="metric-item">
-                            <span class="metric-value">60%</span>
-                            <span class="metric-label">Cost Savings</span>
-                        </div>
-                        <div class="metric-item">
-                            <span class="metric-value">5min</span>
-                            <span class="metric-label">Failover Time</span>
-                        </div>
-                        <div class="metric-item">
-                            <span class="metric-value">15min</span>
-                            <span class="metric-label">RPO Target</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-challenges">
-                    <h4>Automation Features</h4>
-                    <ul class="challenge-list">
-                        <li>Intelligent health monitoring with custom metrics</li>
-                        <li>Automated infrastructure warm-up and scaling</li>
-                        <li>Data synchronization with minimal lag tolerance</li>
-                        <li>Failback automation with data consistency checks</li>
-                    </ul>
-                </div>
-                <div class="project-timeline">
-                    <svg class="timeline-icon" viewBox="0 0 24 24">
-                        <path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9z"/>
-                    </svg>
-                    <span>7 Months Duration • Cost-Optimized</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-header">
-                    <div>
-                        <div class="project-title">MLOps Pipeline with Real-time Model Deployment</div>
-                    </div>
-                    <div class="project-category">Machine Learning</div>
-                </div>
-                <div class="project-description">
-                    Built comprehensive MLOps pipeline enabling continuous integration and deployment of machine learning 
-                    models. Implemented automated model training, validation, A/B testing, and real-time monitoring 
-                    with automatic model rollback capabilities.
-                </div>
-                <div class="project-tech-stack">
-                    <span class="tech-tag">Kubeflow</span>
-                    <span class="tech-tag">MLflow</span>
-                    <span class="tech-tag">TensorFlow</span>
-                    <span class="tech-tag">Seldon</span>
-                    <span class="tech-tag">Argo CD</span>
-                    <span class="tech-tag">Prometheus</span>
-                </div>
-                <div class="project-metrics">
-                    <h4>ML Pipeline Efficiency</h4>
-                    <div class="metrics-grid">
-                        <div class="metric-item">
-                            <span class="metric-value">80%</span>
-                            <span class="metric-label">Faster Deployment</span>
-                        </div>
-                        <div class="metric-item">
-                            <span class="metric-value">95%</span>
-                            <span class="metric-label">Model Accuracy</span>
-                        </div>
-                        <div class="metric-item">
-                            <span class="metric-value">24/7</span>
-                            <span class="metric-label">Automated Monitoring</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-challenges">
-                    <h4>Advanced ML Features</h4>
-                    <ul class="challenge-list">
-                        <li>Automated hyperparameter tuning with Bayesian optimization</li>
-                        <li>Canary deployments for model versions with traffic splitting</li>
-                        <li>Data drift detection with automatic retraining triggers</li>
-                        <li>Model explainability and bias detection in production</li>
-                    </ul>
-                </div>
-                <div class="project-timeline">
-                    <svg class="timeline-icon" viewBox="0 0 24 24">
-                        <path d="M9 11H7v9h2v-9zm4 0h-2v9h2v-9zm4 0h-2v9h2v-9zm2.5-9H19v2h2v16c0 1.1-.9 2-2 2H5c-1.1 0-2-.9-2-2V4h2V2h1.5v2h9V2z"/>
-                    </svg>
-                    <span>5 Months Duration • AI/ML Focus</span>
-                </div>
-            </div>
+      <article class="job">
+        <div class="when">2022 – 2023</div>
+        <div>
+          <h3>Solutions Architect</h3>
+          <p class="co">Nagarro</p>
+          <ul>
+            <li>Broke a monolith into microservices on AWS for Ericsson India</li>
+            <li>Built AWS from scratch: EKS cluster and managed MySQL</li>
+            <li>Moved an on-premise application to AWS for Mercedes-Benz USA</li>
+            <li>Set up observability with Prometheus, Grafana and Jaeger</li>
+            <li>Shipped services with Helm, Kubernetes ingress and RabbitMQ</li>
+          </ul>
         </div>
-    </section>
+      </article>
 
-    <section id="skills" class="section">
-        <h2>Technical Expertise</h2>
-        <div class="skills-grid">
-            <div class="skill-category">
-                <h3>Cloud & Infrastructure</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">AWS</span>
-                    <span class="skill-tag">Azure</span>
-                    <span class="skill-tag">GCP</span>
-                    <span class="skill-tag">Terraform</span>
-                    <span class="skill-tag">Kubernetes</span>
-                    <span class="skill-tag">Docker</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h3>DevSecOps</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Jenkins</span>
-                    <span class="skill-tag">ArgoCD</span>
-                    <span class="skill-tag">GitLab</span>
-                    <span class="skill-tag">SIEM</span>
-                    <span class="skill-tag">VAPT</span>
-                    <span class="skill-tag">ISO 27001</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h3>Monitoring & Logging</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Prometheus</span>
-                    <span class="skill-tag">Grafana</span>
-                    <span class="skill-tag">ELK Stack</span>
-                    <span class="skill-tag">Loki</span>
-                    <span class="skill-tag">Jaeger</span>
-                    <span class="skill-tag">OpenTelemetry</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h3>Data & Messaging</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Kafka</span>
-                    <span class="skill-tag">RabbitMQ</span>
-                    <span class="skill-tag">MySQL</span>
-                    <span class="skill-tag">NoSQL</span>
-                    <span class="skill-tag">Schema Registry</span>
-                    <span class="skill-tag">KSQL</span>
-                </div>
-            </div>
+      <article class="job">
+        <div class="when">2018 – 2022</div>
+        <div>
+          <h3>DevOps / SRE</h3>
+          <p class="co">LTI</p>
+          <ul>
+            <li>Kept applications highly available with zero downtime</li>
+            <li>Designed elastic networking: VPCs, subnets and NAT</li>
+            <li>Automated backend deploys through Dockerised CI/CD</li>
+            <li>Ran large multi-node Kafka clusters</li>
+            <li>Built the EFK stack for logs, dashboards and alerting</li>
+          </ul>
         </div>
-    </section>
+      </article>
+    </div>
+  </section>
 
-    <section id="contact" class="section">
-        <div class="contact">
-            <h2>Let's Connect</h2>
-            <p style="font-size: 1.2rem; color: #d3d3d3; margin-bottom: 2rem;">
-                Ready to optimize your cloud infrastructure and enhance security? Let's discuss how we can drive innovation together.
-            </p>
-            <div class="contact-info">
-                <div class="contact-item">
-                    <svg class="contact-icon" viewBox="0 0 24 24">
-                        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
-                    </svg>
-                    <span>+91 9984534365</span>
-                </div>
-                <div class="contact-item">
-                    <svg class="contact-icon" viewBox="0 0 24 24">
-                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-                    </svg>
-                    <span>arpitnigam2020@gmail.com</span>
-                </div>
-                <div class="contact-item">
-                    <svg class="contact-icon" viewBox="0 0 24 24">
-                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-                    </svg>
-                    <span>Gurugram, Haryana</span>
-                </div>
+  <section class="block" id="projects" aria-labelledby="proj-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="proj-h">Selected projects</h2>
+        <p>Open any project for the numbers, the stack and what made it hard.</p>
+      </div>
+
+      <div class="projects">
+        <details class="proj" open>
+          <summary><h3>Enterprise API performance tuning</h3><span class="tag">Performance</span><span class="big">−85%</span></summary>
+          <div class="proj-body">
+            <div>
+              <p>Performance work on mission-critical APIs serving more than 10M requests a day: caching, query optimisation and a redesign of the services behind them.</p>
+              <ul>
+                <li>Fixed N+1 queries, cutting database load by 70%</li>
+                <li>Distributed caching on Redis Cluster</li>
+                <li>Custom load balancing for uneven traffic</li>
+                <li>Real-time monitoring with custom Prometheus metrics</li>
+              </ul>
             </div>
-        </div>
-    </section>
+            <div>
+              <div class="nums">
+                <div><strong>85%</strong><span>lower latency</span></div>
+                <div><strong>3×</strong><span>throughput</span></div>
+                <div><strong>99.9%</strong><span>uptime</span></div>
+              </div>
+              <p class="stack"><b>Stack</b> Redis, Elasticsearch, New Relic, Kubernetes, Python, PostgreSQL</p>
+              <p class="stack"><b>Length</b> 6 months, in production</p>
+            </div>
+          </div>
+        </details>
 
-    <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            });
-        });
+        <details class="proj">
+          <summary><h3>Multi-cloud compliance and security framework</h3><span class="tag">Security</span><span class="big">0 incidents</span></summary>
+          <div class="proj-body">
+            <div>
+              <p>One security and compliance framework across AWS, Azure and GCP. Reached ISO 27001 and SOC 2 Type II with a zero-trust model, without slowing the teams down.</p>
+              <ul>
+                <li>Automated compliance checks with custom policy engines</li>
+                <li>Cross-cloud identity federation and RBAC</li>
+                <li>Real-time threat detection with an ML-assisted SIEM</li>
+                <li>Encrypted data pipelines with end-to-end key management</li>
+              </ul>
+            </div>
+            <div>
+              <div class="nums">
+                <div><strong>2</strong><span>certifications</span></div>
+                <div><strong>100%</strong><span>audits passed</span></div>
+                <div><strong>0</strong><span>security incidents</span></div>
+              </div>
+              <p class="stack"><b>Stack</b> Terraform, Vault, SIEM, OPA, Falco, AWS Config</p>
+              <p class="stack"><b>Length</b> 8 months, enterprise scale</p>
+            </div>
+          </div>
+        </details>
 
-        // Add scroll effect to navbar
-        window.addEventListener('scroll', () => {
-            const navbar = document.querySelector('.navbar');
-            if (window.scrollY > 100) {
-                navbar.style.background = 'rgba(15, 15, 15, 0.98)';
-            } else {
-                navbar.style.background = 'rgba(15, 15, 15, 0.95)';
-            }
-        });
+        <details class="proj">
+          <summary><h3>Mobile CI/CD with security gates</h3><span class="tag">Mobile DevOps</span><span class="big">−92%</span></summary>
+          <div class="proj-body">
+            <div>
+              <p>CI/CD for iOS and Android with security scanning, automated tests and progressive rollout. Release cycles went from weeks to hours.</p>
+              <ul>
+                <li>Vulnerability scanning of mobile dependencies</li>
+                <li>Progressive rollout with automatic rollback</li>
+                <li>Testing across 50+ device configurations</li>
+                <li>Automated code signing and certificate management</li>
+              </ul>
+            </div>
+            <div>
+              <div class="nums">
+                <div><strong>92%</strong><span>less release time</span></div>
+                <div><strong>45</strong><span>builds a day</span></div>
+                <div><strong>99.2%</strong><span>success rate</span></div>
+              </div>
+              <p class="stack"><b>Stack</b> Fastlane, Jenkins, Bitrise, SonarQube, TestFlight, Firebase</p>
+              <p class="stack"><b>Length</b> 4 months, iOS and Android</p>
+            </div>
+          </div>
+        </details>
 
-        // Add intersection observer for animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
+        <details class="proj">
+          <summary><h3>Active-active disaster recovery</h3><span class="tag">Infrastructure</span><span class="big">15s RTO</span></summary>
+          <div class="proj-body">
+            <div>
+              <p>Active-active recovery across regions, with real-time data sync, automated failover and monitoring to keep the business running through a regional outage.</p>
+              <ul>
+                <li>Global load balancing with health-based routing</li>
+                <li>Real-time database replication across 3 regions</li>
+                <li>Automated provisioning and scaling</li>
+                <li>Automated disaster recovery drills</li>
+              </ul>
+            </div>
+            <div>
+              <div class="nums">
+                <div><strong>15s</strong><span>recovery time</span></div>
+                <div><strong>1 min</strong><span>data loss window</span></div>
+                <div><strong>99.99%</strong><span>availability</span></div>
+              </div>
+              <p class="stack"><b>Stack</b> Route 53, RDS Multi-AZ, CloudFormation, Lambda, ElastiCache, S3 cross-region</p>
+              <p class="stack"><b>Length</b> 10 months, global</p>
+            </div>
+          </div>
+        </details>
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
+        <details class="proj">
+          <summary><h3>Active-passive DR with automated failover</h3><span class="tag">Infrastructure</span><span class="big">−60% cost</span></summary>
+          <div class="proj-body">
+            <div>
+              <p>A cheaper warm-standby design that takes over within minutes of the primary failing, with health checks deciding when to switch.</p>
+              <ul>
+                <li>Health monitoring on custom metrics</li>
+                <li>Automated warm-up and scaling of the standby</li>
+                <li>Data sync with a small, known lag</li>
+                <li>Automated failback with consistency checks</li>
+              </ul>
+            </div>
+            <div>
+              <div class="nums">
+                <div><strong>60%</strong><span>cheaper</span></div>
+                <div><strong>5 min</strong><span>failover</span></div>
+                <div><strong>15 min</strong><span>data loss window</span></div>
+              </div>
+              <p class="stack"><b>Stack</b> Terraform, Ansible, Lambda, CloudWatch, RDS snapshots, EBS</p>
+              <p class="stack"><b>Length</b> 7 months</p>
+            </div>
+          </div>
+        </details>
 
-        // Observe all experience cards, project cards, and skill categories
-        document.querySelectorAll('.experience-card, .project-card, .skill-category').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(30px)';
-            el.style.transition = 'all 0.6s ease';
-            observer.observe(el);
-        });
-    </script>
+        <details class="proj">
+          <summary><h3>MLOps pipeline with live model deploys</h3><span class="tag">Machine learning</span><span class="big">−80%</span></summary>
+          <div class="proj-body">
+            <div>
+              <p>Continuous training, validation, A/B testing and deployment of models, with monitoring that rolls a bad model back automatically.</p>
+              <ul>
+                <li>Hyperparameter tuning with Bayesian optimisation</li>
+                <li>Canary model releases with traffic splitting</li>
+                <li>Data drift detection that triggers retraining</li>
+                <li>Explainability and bias checks in production</li>
+              </ul>
+            </div>
+            <div>
+              <div class="nums">
+                <div><strong>80%</strong><span>faster deploys</span></div>
+                <div><strong>95%</strong><span>model accuracy</span></div>
+                <div><strong>24/7</strong><span>automated monitoring</span></div>
+              </div>
+              <p class="stack"><b>Stack</b> Kubeflow, MLflow, TensorFlow, Seldon, Argo CD, Prometheus</p>
+              <p class="stack"><b>Length</b> 5 months</p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="skills" aria-labelledby="skills-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="skills-h">Toolkit</h2>
+        <p>What I reach for, grouped by the problem it solves.</p>
+      </div>
+      <div class="skills">
+        <div><h3>Cloud and infrastructure</h3><ul><li>AWS</li><li>Azure</li><li>GCP</li><li>Terraform</li><li>Kubernetes</li><li>Docker</li></ul></div>
+        <div><h3>Delivery and security</h3><ul><li>Jenkins</li><li>Argo CD</li><li>GitLab</li><li>SIEM</li><li>VAPT</li><li>ISO 27001</li></ul></div>
+        <div><h3>Observability</h3><ul><li>Prometheus</li><li>Grafana</li><li>ELK</li><li>Loki</li><li>Jaeger</li><li>OpenTelemetry</li></ul></div>
+        <div><h3>Data and messaging</h3><ul><li>Kafka</li><li>RabbitMQ</li><li>MySQL</li><li>NoSQL</li><li>Schema Registry</li><li>KSQL</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <h2 id="contact-h">Cloud bill too big?<br>Audit coming up?</h2>
+      <p>I build MavOps, and I take on DevSecOps, SRE and cost work. Tell me what you're running and what's hurting.</p>
+      <a class="mail" href="mailto:arpitnigam2020@gmail.com">arpitnigam2020@gmail.com</a>
+      <div class="contact-row">
+        <button class="btn btn-line" id="copy" type="button" data-email="arpitnigam2020@gmail.com">Copy email</button>
+        <a href="tel:+919984534365">+91 99845 34365</a>
+        <a href="https://github.com/arpitcoder" rel="me">GitHub</a>
+        <span>Gurugram, India</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="yr">2026</span> Arpit Nigam</div></footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // The one orchestrated moment: the plan prints line by line.
+  (function () {
+    const lines = document.querySelectorAll('.term .l');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still) { lines.forEach(l => l.classList.add('on')); return; }
+    lines.forEach((l, i) => setTimeout(() => l.classList.add('on'), 350 + i * 170));
+  })();
+
+  // Copy email, and say so.
+  document.getElementById('copy').addEventListener('click', async (e) => {
+    const b = e.currentTarget;
+    try {
+      await navigator.clipboard.writeText(b.dataset.email);
+      b.textContent = 'Email copied';
+    } catch {
+      b.textContent = 'Copy failed: select the address above';
+    }
+    setTimeout(() => (b.textContent = 'Copy email'), 2200);
+  });
+</script>
 </body>
 </html>
