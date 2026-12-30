@@ -135,6 +135,10 @@
   .delta small { font-size: .9rem; font-weight: 500; color: var(--dim); font-variation-settings: "wdth" 90; letter-spacing: 0; }
   .lead-in { margin-top: 1rem; font-weight: 600; font-variation-settings: "wdth" 90; font-size: 1.1rem; max-width: 60ch; }
   .co a { color: var(--ink); text-decoration-color: var(--add); text-underline-offset: 3px; }
+  .job-nums { margin-top: 1.25rem; max-width: 640px; }
+  .cto { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 2.5rem; margin-top: 1.75rem; }
+  .cto h4 { font-size: 1rem; font-weight: 700; font-variation-settings: "wdth" 110; padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
+  .cto ul { margin-top: .75rem; }
   .job ul { list-style: none; margin-top: 1rem; display: grid; gap: .5rem; max-width: 68ch; }
   .job li { padding-left: 1.2rem; position: relative; color: #c9ced3; }
   .job li::before { content: ""; position: absolute; left: 0; top: .72em; width: .55rem; height: 1px; background: var(--dim); }
@@ -206,6 +210,7 @@
     .hero-grid, .head, .job, .proj-body { grid-template-columns: minmax(0, 1fr); }
     .head { gap: .9rem; }
     .job { gap: .4rem; }
+    .cto { grid-template-columns: minmax(0, 1fr); }
     .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .skills div:nth-child(3) { padding-left: 0; border-left: 0; }
     .skills div:nth-child(n+3) { border-top: 1px solid var(--line); }
@@ -280,14 +285,46 @@
         <div>
           <h3>Founder &amp; CTO</h3>
           <p class="co"><a href="https://mavops.xyz/">MavOps</a>: governance for AI agents in production</p>
-          <p class="lead-in">Owning an agentic AI product end to end, from architecture and code to deployment and the console customers use.</p>
-          <ul>
-            <li>Built the platform: Go control plane, Kubernetes operator with custom resources, and a React console</li>
-            <li>Designed an egress gateway that sees every tool call an agent makes and can watch, audit or block it, with no change to the agent's code</li>
-            <li>Built MavOps Connect, which signs agents into 70+ SaaS apps and MCP servers so they never hold raw credentials</li>
-            <li>Shipped boundaries that MavOps proposes from an agent's observed behaviour and a person approves, versioned with rollback</li>
-            <li>Uses an LLM judge to review risky agent actions, with PII and secrets stripped before anything leaves</li>
-          </ul>
+          <p class="lead-in">Running an agentic AI company from first commit to market: product, pricing, sales, security and the engineering behind all of it.</p>
+          <div class="nums job-nums">
+            <div><strong>0 → 1</strong><span>product built and shipped</span></div>
+            <div><strong>70+</strong><span>app and MCP integrations</span></div>
+            <div><strong>2,000+</strong><span>automated tests</span></div>
+          </div>
+          <div class="cto">
+            <div>
+              <h4>Strategy and product</h4>
+              <ul>
+                <li>Set the direction: governance that attaches to any agent, in any language, with no code changes, so adopting it costs a customer nothing</li>
+                <li>Decided where the business makes money: credentials are brokered from our side, so paid plans are enforced where they can't be bypassed, while an open SDK keeps adoption free</li>
+                <li>Designed licensing and billing that never breaks a customer's production: a lapsed licence falls back to watching, never blocking</li>
+                <li>Chose AI models on cost and data residency: a hosted judge by default, self-hosted for customers whose data can't leave</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Go-to-market</h4>
+              <ul>
+                <li>Run founder-led sales: screened 900+ startups across five YC batches down to a focused list of 22, then wrote and ran the outreach</li>
+                <li>Packaged a services line that funds the product: a fixed-price platform audit, then a fractional platform lead, then build-and-hand-over projects</li>
+                <li>Work hands-on with design partners, putting MavOps in front of their live agents and turning what breaks into the roadmap</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Trust and compliance</h4>
+              <ul>
+                <li>Shaping the product around India's DPDP Rules: masking personal data, retention and breach reporting</li>
+                <li>Mapping signed audit evidence to SOC 2, ISO 27001 and the EU AI Act, so customers can show their auditors what their agents did</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Engineering</h4>
+              <ul>
+                <li>Architected and built the platform: Go control plane, Kubernetes operator, egress gateway, credential broker and React console</li>
+                <li>The gateway sees every tool call an agent makes and can watch, audit or block it; an LLM judge reviews risky actions with PII stripped first</li>
+                <li>Set the engineering bar: test-first, every integration written from vendor docs and checked live, read-only, against the real vendor</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </article>
 
@@ -296,10 +333,10 @@
         <div>
           <h3>DevSecOps / SRE Lead</h3>
           <p class="co">Contract projects for Leena AI and Bayone Solutions</p>
-          <p class="delta"><s>$70k</s><span class="to">$40k</span><small>monthly cloud spend</small></p>
+          <p class="delta"><s>$70k</s><span class="to">$40k</span><small>monthly cloud spend, $360k a year saved</small></p>
           <ul>
             <li>Built security into the DevOps lifecycle instead of bolting it on</li>
-            <li>Led compliance engineering to ISO 27001 and SOC 2 certification</li>
+            <li>Led compliance engineering to ISO 27001 and SOC 2 certification, the two certificates enterprise buyers ask for first</li>
             <li>Deployed a SIEM inside the Kubernetes clusters as part of SOC 2</li>
             <li>Shipped MLOps pipelines that take models into production</li>
           </ul>
@@ -311,7 +348,7 @@
         <div>
           <h3>DevSecOps Lead</h3>
           <p class="co">Aster DM Healthcare</p>
-          <p class="delta"><s>$140k</s><span class="to">$40k</span><small>monthly cloud spend</small></p>
+          <p class="delta"><s>$140k</s><span class="to">$40k</span><small>monthly cloud spend, $1.2M a year saved</small></p>
           <ul>
             <li>Got teams across verticals releasing faster with zero downtime</li>
             <li>Designed a microservices architecture that scaled with the business</li>
